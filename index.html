@@ -95,14 +95,14 @@
         <a href="#contact" class="hover:text-studio-ink transition-colors">Contact</a>
       </nav>
 
-      <!-- Quick Action Button -->
+      <!-- Direct Contact Quick Action -->
       <div class="flex items-center gap-2.5">
-        <button onclick="openCustomizeModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-neutral-300 bg-white hover:border-studio-ink hover:bg-neutral-50 transition-all flex items-center gap-1.5">
-          <svg class="w-4 h-4 text-neutral-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+        <a href="mailto:biswasrana0067@gmail.com" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-studio-ink text-white hover:bg-neutral-800 transition-all flex items-center gap-1.5 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
           </svg>
-          <span>Customize Info</span>
-        </button>
+          <span>Hire / Contact</span>
+        </a>
       </div>
     </div>
   </header>
@@ -391,66 +391,67 @@
     </div>
   </section>
 
-  <!-- 5. CONTACT & QUICK CUSTOMIZE SECTION -->
+  <!-- 5. CONTACT SECTION -->
   <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-neutral-200/90">
-    <div class="bg-white rounded-3xl p-7 sm:p-10 lg:p-12 border border-neutral-200 shadow-sm">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div class="lg:col-span-6 space-y-4">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 lg:p-12 border border-neutral-200 shadow-sm overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-4 min-w-0">
           <span class="text-xs font-bold uppercase tracking-widest text-rose-600 block">Let's Connect</span>
           <h2 class="font-display font-bold text-3xl sm:text-4xl text-studio-ink tracking-tight">
             Looking for a dedicated Graphic Design Intern?
           </h2>
           <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
-            I’m available for part-time or full-time internship opportunities in Kathmandu or remote. Feel free to reach out or inspect my full design folder.
+            I’m available for part-time or full-time internship opportunities in Kathmandu or remote. Feel free to call, email, or explore my design work above.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-2">
-            <button onclick="copyContactInfo()" class="px-5 py-3 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800 transition-all flex items-center gap-2 shadow-sm">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <button onclick="copyContactInfo()" class="w-full sm:w-auto justify-center px-5 py-3 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800 transition-all flex items-center gap-2 shadow-sm">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
               </svg>
-              <span>Copy Contact Info</span>
-            </button>
-
-            <button onclick="openCustomizeModal()" class="px-5 py-3 rounded-xl bg-neutral-100 text-studio-ink text-sm font-semibold hover:bg-neutral-200 transition-all flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-              </svg>
-              <span>Edit My Contact Details</span>
+              <span>Copy All Contact Info</span>
             </button>
           </div>
         </div>
 
-        <!-- Contact Details Card -->
-        <div class="lg:col-span-6 bg-[#F8F8F6] rounded-2xl p-6 border border-neutral-200/90 space-y-4">
-          <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+        <!-- Direct Contact Details Card -->
+        <div class="lg:col-span-6 w-full min-w-0 bg-[#F8F8F6] rounded-2xl p-5 sm:p-6 border border-neutral-200/90 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-200 pb-3">
             <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Direct Contact Card</span>
             <span class="text-xs font-semibold text-teal-700">Kathmandu, Nepal</span>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Phone Number</span>
-              <span id="display-phone" class="font-semibold text-studio-ink mt-0.5 block">+977 98XXXXXXXX</span>
+          <div class="space-y-3 text-sm">
+            <!-- Phone Number Row -->
+            <div class="bg-white p-4 rounded-xl border border-neutral-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Phone Number</span>
+                <a href="tel:+9779701096566" class="font-semibold text-studio-ink hover:text-rose-600 transition-colors mt-0.5 block break-words">
+                  +977 9701096566
+                </a>
+              </div>
+              <button onclick="copySingleValue('+977 9701096566', 'Phone number copied!')" class="self-start sm:self-center px-3.5 py-1.5 rounded-lg bg-neutral-100 hover:bg-studio-ink hover:text-white text-xs font-semibold text-neutral-700 transition-colors shrink-0">
+                Copy
+              </button>
             </div>
 
-            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Email Address</span>
-              <span id="display-email" class="font-semibold text-studio-ink mt-0.5 block break-all">bishwas.rana@email.com</span>
+            <!-- Email Address Row -->
+            <div class="bg-white p-4 rounded-xl border border-neutral-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Email Address</span>
+                <a href="mailto:biswasrana0067@gmail.com" class="font-semibold text-studio-ink hover:text-rose-600 transition-colors mt-0.5 block break-all">
+                  biswasrana0067@gmail.com
+                </a>
+              </div>
+              <button onclick="copySingleValue('biswasrana0067@gmail.com', 'Email address copied!')" class="self-start sm:self-center px-3.5 py-1.5 rounded-lg bg-neutral-100 hover:bg-studio-ink hover:text-white text-xs font-semibold text-neutral-700 transition-colors shrink-0">
+                Copy
+              </button>
             </div>
 
-            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Portfolio Folder / Behance</span>
-              <a id="display-portfolio" href="#projects" target="_blank" rel="noopener noreferrer" class="font-semibold text-rose-600 hover:underline mt-0.5 block truncate">
-                behance.net/bishwasrana
-              </a>
-            </div>
-
-            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">LinkedIn Profile</span>
-              <a id="display-linkedin" href="#contact" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 hover:underline mt-0.5 block truncate">
-                linkedin.com/in/bishwasrana
-              </a>
+            <!-- Location Row -->
+            <div class="bg-white p-4 rounded-xl border border-neutral-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Location</span>
+              <span class="font-semibold text-studio-ink mt-0.5 block">Kathmandu, Nepal</span>
             </div>
           </div>
         </div>
@@ -459,8 +460,12 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-neutral-200 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-neutral-500">
-    <p>© 2026 <strong class="text-studio-ink">Bishwas Rana</strong> • Graphic Design Intern Portfolio • Mid Valley International College, Kathmandu</p>
+  <footer class="border-t border-neutral-200 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-neutral-500 space-y-1">
+    <p>© 2026 <strong class="text-studio-ink">Bishwas Rana</strong> • Graphic Design Intern Portfolio • Mid Valley International College, Kathmandu, Nepal</p>
+    <p>
+      <a href="tel:+9779701096566" class="hover:text-studio-ink transition-colors">+977 9701096566</a> •
+      <a href="mailto:biswasrana0067@gmail.com" class="hover:text-studio-ink transition-colors">biswasrana0067@gmail.com</a>
+    </p>
   </footer>
 
   <!-- ========================================================= -->
@@ -533,46 +538,6 @@
         <div class="pt-2 flex justify-end gap-2.5">
           <button type="button" onclick="closeAddProjectModal()" class="px-4 py-2.5 rounded-xl bg-neutral-100 text-neutral-700 text-sm font-semibold hover:bg-neutral-200">Cancel</button>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800">Add to Gallery</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL 3: CUSTOMIZE MY CONTACT INFO                        -->
-  <!-- ========================================================= -->
-  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-neutral-200 p-6 sm:p-8 relative">
-      <button onclick="closeCustomizeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-studio-ink hover:text-white flex items-center justify-center transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-
-      <h3 class="font-display font-bold text-2xl text-studio-ink mb-1">Customize Your Info</h3>
-      <p class="text-xs text-neutral-500 mb-5">Update your phone, email, and portfolio links right on the page.</p>
-
-      <form id="customize-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Phone Number</label>
-          <input type="text" id="input-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Email Address</label>
-          <input type="email" id="input-email" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Behance / Google Drive Link</label>
-          <input type="text" id="input-portfolio" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">LinkedIn URL</label>
-          <input type="text" id="input-linkedin" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
-        </div>
-
-        <div class="pt-2 flex justify-end gap-2.5">
-          <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2.5 rounded-xl bg-neutral-100 text-neutral-700 text-sm font-semibold hover:bg-neutral-200">Cancel</button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800">Save Details</button>
         </div>
       </form>
     </div>
@@ -899,66 +864,25 @@
       showToast('New project added to your portfolio!');
     });
 
-    // Customize Contact Info Modal Controls
-    function openCustomizeModal() {
-      document.getElementById('input-phone').value = document.getElementById('display-phone').textContent.trim();
-      document.getElementById('input-email').value = document.getElementById('display-email').textContent.trim();
-      document.getElementById('input-portfolio').value = document.getElementById('display-portfolio').textContent.trim();
-      document.getElementById('input-linkedin').value = document.getElementById('display-linkedin').textContent.trim();
-
-      const modal = document.getElementById('customize-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeCustomizeModal() {
-      const modal = document.getElementById('customize-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('customize-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const phone = document.getElementById('input-phone').value.trim();
-      const email = document.getElementById('input-email').value.trim();
-      const portfolio = document.getElementById('input-portfolio').value.trim();
-      const linkedin = document.getElementById('input-linkedin').value.trim();
-
-      if (phone) document.getElementById('display-phone').textContent = phone;
-      if (email) document.getElementById('display-email').textContent = email;
-      if (portfolio) {
-        const el = document.getElementById('display-portfolio');
-        el.textContent = portfolio;
-        el.href = portfolio.startsWith('http') ? portfolio : 'https://' + portfolio;
-      }
-      if (linkedin) {
-        const el = document.getElementById('display-linkedin');
-        el.textContent = linkedin;
-        el.href = linkedin.startsWith('http') ? linkedin : 'https://' + linkedin;
-      }
-
-      closeCustomizeModal();
-      showToast('Contact information updated!');
-    });
-
-    // Copy Contact Info using fallback-safe execCommand
-    function copyContactInfo() {
-      const phone = document.getElementById('display-phone').textContent.trim();
-      const email = document.getElementById('display-email').textContent.trim();
-      const portfolio = document.getElementById('display-portfolio').textContent.trim();
-      const textToCopy = `Bishwas Rana — Graphic Design Intern\nMid Valley International College, Kathmandu\nPhone: ${phone}\nEmail: ${email}\nPortfolio: ${portfolio}`;
-
+    // Helper to copy a single contact field
+    function copySingleValue(value, successMsg) {
       const tempInput = document.createElement('textarea');
-      tempInput.value = textToCopy;
+      tempInput.value = value;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        showToast('Contact details copied to clipboard!');
+        showToast(successMsg);
       } catch (err) {
         showToast('Could not copy automatically.');
       }
       document.body.removeChild(tempInput);
+    }
+
+    // Copy full contact summary using fallback-safe execCommand
+    function copyContactInfo() {
+      const textToCopy = `Bishwas Rana — Graphic Design Intern\nMid Valley International College, Kathmandu, Nepal\nPhone: +977 9701096566\nEmail: biswasrana0067@gmail.com`;
+      copySingleValue(textToCopy, 'All contact details copied to clipboard!');
     }
 
     // Toast Notification Helper
@@ -977,7 +901,7 @@
     }
 
     // Close modals when clicking outside content box
-    ['project-modal', 'add-project-modal', 'customize-modal'].forEach(id => {
+    ['project-modal', 'add-project-modal'].forEach(id => {
       document.getElementById(id).addEventListener('click', function(e) {
         if (e.target === this) {
           this.classList.add('hidden');
