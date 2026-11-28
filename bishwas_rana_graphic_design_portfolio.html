@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bishwas Rana — Graphic Design Intern & Visual Designer</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#F8F8F6',
+              ink: '#141414',
+              charcoal: '#1E1E1E',
+              accent: '#E11D48',
+              amber: '#F59E0B',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Subtle architectural grid texture matching editorial design studio aesthetic */
+    .bg-studio-grid {
+      background-color: #F8F8F6;
+      background-image: 
+        linear-gradient(to right, rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 20, 20, 0.045) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .card-lift {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-lift:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -12px rgba(20, 20, 20, 0.14);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F8F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A3A3A3;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #141414;
+    }
+  </style>
+</head>
+<body class="bg-studio-grid text-studio-ink antialiased selection:bg-studio-ink selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="bg-studio-ink text-white px-5 py-3 rounded-xl shadow-2xl border border-neutral-700 flex items-center gap-3 text-sm font-medium">
+      <span id="toast-icon" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-[#F8F8F6]/90 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-studio-ink text-white font-display font-bold text-lg flex items-center justify-center group-hover:bg-studio-accent transition-colors">
+          BR
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-base tracking-tight block">Bishwas Rana</span>
+          <span class="text-[11px] uppercase tracking-widest text-neutral-500 font-semibold block">Design Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-neutral-600">
+        <a href="#projects" class="hover:text-studio-ink transition-colors">Selected Work</a>
+        <a href="#skills" class="hover:text-studio-ink transition-colors">Skills &amp; Tools</a>
+        <a href="#about" class="hover:text-studio-ink transition-colors">About &amp; Education</a>
+        <a href="#contact" class="hover:text-studio-ink transition-colors">Contact</a>
+      </nav>
+
+      <!-- Quick Action Button -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCustomizeModal()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-neutral-300 bg-white hover:border-studio-ink hover:bg-neutral-50 transition-all flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-neutral-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+          </svg>
+          <span>Customize Info</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="top" class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Hero Text Column -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-neutral-200 shadow-sm text-xs font-semibold text-neutral-700">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Open to Graphic Design Internships • Kathmandu, Nepal</span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-[64px] tracking-tight text-studio-ink leading-[1.06]">
+          Bishwas Rana
+          <span class="block text-2xl sm:text-3xl lg:text-4xl font-sans font-semibold text-neutral-600 mt-2.5">
+            Graphic Design Intern &amp; Visual Designer
+          </span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-2xl">
+          Hi! I’m an undergraduate student currently studying at <strong class="text-studio-ink font-semibold">Mid Valley International College</strong>. I love turning ideas into clean posters, social media visuals, and structured web layouts—and I’m eager to learn, grow, and contribute fresh creative energy to a collaborative design team.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3.5 pt-2">
+          <a href="#projects" class="px-6 py-3.5 rounded-xl bg-studio-ink text-white font-semibold text-sm hover:bg-neutral-800 transition-all shadow-lg shadow-neutral-900/15 flex items-center gap-2">
+            <span>View My Work</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </a>
+          <a href="#contact" class="px-6 py-3.5 rounded-xl bg-white text-studio-ink border border-neutral-300 font-semibold text-sm hover:border-studio-ink transition-all flex items-center gap-2">
+            <span>Get in Touch</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mini Stats / Highlights -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neutral-200/90 max-w-lg">
+          <div>
+            <p class="font-display font-bold text-xl sm:text-2xl text-studio-ink">MVIC</p>
+            <p class="text-xs text-neutral-500 mt-0.5">Undergraduate Student</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl sm:text-2xl text-studio-ink">Print &amp; UI</p>
+            <p class="text-xs text-neutral-500 mt-0.5">Posters, Branding &amp; Web</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl sm:text-2xl text-studio-ink">Fast Learner</p>
+            <p class="text-xs text-neutral-500 mt-0.5">Ready for Internship</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Visual Studio Showcase Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-studio-ink text-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-neutral-800 relative overflow-hidden">
+          <!-- Decorative Corner Grid Badge -->
+          <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            </div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-neutral-400">Visual_Specimen_01.fig</span>
+          </div>
+
+          <!-- Editorial Composition Artboard -->
+          <div class="bg-[#F8F8F6] text-studio-ink rounded-2xl p-5 space-y-4">
+            <div class="flex items-start justify-between border-b border-neutral-300 pb-3">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-rose-600 block">Creative Focus</span>
+                <h2 class="font-display font-bold text-xl leading-tight mt-0.5">Visual Hierarchy &amp; Clean Grid Systems</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-studio-ink text-white text-xs font-mono font-bold">2026</span>
+            </div>
+
+            <!-- Interactive Color Swatches Strip -->
+            <div class="grid grid-cols-4 gap-2">
+              <div class="h-12 rounded-xl bg-[#141414] flex items-end p-1.5">
+                <span class="text-[9px] font-mono text-white/80">#141414</span>
+              </div>
+              <div class="h-12 rounded-xl bg-[#E11D48] flex items-end p-1.5">
+                <span class="text-[9px] font-mono text-white">#E11D48</span>
+              </div>
+              <div class="h-12 rounded-xl bg-[#F59E0B] flex items-end p-1.5">
+                <span class="text-[9px] font-mono text-neutral-900 font-semibold">#F59E0B</span>
+              </div>
+              <div class="h-12 rounded-xl bg-[#0D9488] flex items-end p-1.5">
+                <span class="text-[9px] font-mono text-white">#0D9488</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-neutral-600 pt-1">
+              <span class="font-medium">Typography • Layout • Branding</span>
+              <span class="font-semibold text-studio-ink">Kathmandu, NP</span>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between text-xs text-neutral-400">
+            <span>Mid Valley International College</span>
+            <span class="text-white font-medium">Portfolio Edition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FEATURED PROJECTS GALLERY -->
+  <section id="projects" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-neutral-200/90">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-600 block mb-2">Portfolio Showcase</span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-studio-ink tracking-tight">Featured Design Work</h2>
+        <p class="text-sm sm:text-base text-neutral-600 mt-2 max-w-xl">
+          A curated collection of academic, freelance, and self-initiated practice projects exploring poster design, UI layout, and print branding.
+        </p>
+      </div>
+
+      <!-- Add New Project Button -->
+      <button onclick="openAddProjectModal()" class="self-start md:self-auto px-4 py-2.5 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800 transition-all shadow-sm flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>+ Add New Project</span>
+      </button>
+    </div>
+
+    <!-- Category Filter Tabs -->
+    <div id="filter-tabs" class="flex flex-wrap items-center gap-2 mb-8">
+      <button data-filter="All" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-studio-ink text-white transition-all">
+        All Projects
+      </button>
+      <button data-filter="Event Branding" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-studio-ink transition-all">
+        Event Branding
+      </button>
+      <button data-filter="Web & UI" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-studio-ink transition-all">
+        Web &amp; UI
+      </button>
+      <button data-filter="Print & Layout" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-neutral-700 border border-neutral-200 hover:border-studio-ink transition-all">
+        Print &amp; Layout
+      </button>
+    </div>
+
+    <!-- Projects Grid Container -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <!-- Populated dynamically via JS with rich bespoke SVG/CSS mockups -->
+    </div>
+  </section>
+
+  <!-- 3. SKILLS & TOOLS SECTION -->
+  <section id="skills" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-neutral-200/90">
+    <div class="mb-10">
+      <span class="text-xs font-bold uppercase tracking-widest text-teal-600 block mb-2">Capabilities &amp; Toolkit</span>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-studio-ink tracking-tight">Skills &amp; Design Tools</h2>
+      <p class="text-sm sm:text-base text-neutral-600 mt-2 max-w-2xl">
+        Combining industry-standard creative software with foundational visual principles and front-end web structure.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Group 1: Design Tools -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200/90 shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-studio-ink text-white flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-studio-ink mb-2">Design Tools</h3>
+        <p class="text-xs text-neutral-500 mb-5">Software I use daily to draft, edit, and prototype visuals.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-studio-ink hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Adobe Photoshop</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-studio-ink hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Adobe Illustrator</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-studio-ink hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Figma</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-studio-ink hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Canva</span>
+        </div>
+      </div>
+
+      <!-- Group 2: Core Design Skills -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200/90 shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-studio-ink mb-2">Core Design Skills</h3>
+        <p class="text-xs text-neutral-500 mb-5">Visual principles I apply to make communication clear and engaging.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Poster &amp; Print Design</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Social Media Graphics</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Branding &amp; Logo Design</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Typography</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Color Theory</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-rose-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">UI / Web Layout</span>
+        </div>
+      </div>
+
+      <!-- Group 3: Web Basics -->
+      <div class="bg-white rounded-3xl p-6 sm:p-7 border border-neutral-200/90 shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center mb-5">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </div>
+        <h3 class="font-display font-bold text-xl text-studio-ink mb-2">Web Basics</h3>
+        <p class="text-xs text-neutral-500 mb-5">Technical understanding that helps me design developer-friendly UI.</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-teal-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">HTML5</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-teal-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">CSS3</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-teal-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Basic React</span>
+          <span class="px-3.5 py-2 rounded-xl bg-neutral-100 hover:bg-teal-600 hover:text-white transition-colors text-xs font-semibold text-neutral-800 cursor-default">Responsive Grids</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ABOUT & EDUCATION SECTION -->
+  <section id="about" class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-neutral-200/90">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- About Narrative -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border border-neutral-200/90 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600 block mb-2">About Me</span>
+          <h2 class="font-display font-bold text-3xl text-studio-ink tracking-tight mb-4">Learning by Creating Every Day</h2>
+          <div class="space-y-4 text-sm sm:text-base text-neutral-600 leading-relaxed">
+            <p>
+              I am currently pursuing my undergraduate studies at <strong class="text-studio-ink font-semibold">Mid Valley International College</strong> in Kathmandu, Nepal. While I am at the early stage of my design career, I bring genuine curiosity, strong attention to detail, and a willingness to take feedback and iterate quickly.
+            </p>
+            <p>
+              Whether I’m designing an event poster for a college workshop, structuring an appetizing e-commerce menu page, or formatting clean print layouts, I focus on making sure the message is easy to read and visually memorable.
+            </p>
+          </div>
+        </div>
+
+        <!-- Languages Bar -->
+        <div class="mt-8 pt-6 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Languages Spoken:</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-xl bg-studio-ink text-white text-xs font-semibold">Nepali (Native)</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-neutral-100 text-studio-ink text-xs font-semibold">English (Fluent)</span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-neutral-100 text-studio-ink text-xs font-semibold">Hindi (Conversational)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Mindset Dark Card (Echoing the CV Sidebar) -->
+      <div class="lg:col-span-5 bg-studio-ink text-white rounded-3xl p-7 sm:p-9 shadow-xl flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400 block mb-2">Education</span>
+          <h3 class="font-display font-bold text-2xl text-white mb-5">Academic Background</h3>
+
+          <div class="p-5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-semibold">Currently Enrolled</span>
+              <span class="text-xs text-neutral-400">Kathmandu, Nepal</span>
+            </div>
+            <h4 class="font-display font-bold text-lg text-white pt-1">Mid Valley International College</h4>
+            <p class="text-sm text-neutral-300">Bachelor’s Degree Program</p>
+            <p class="text-xs text-neutral-400 pt-1 leading-relaxed">
+              Focusing on visual communication, digital media fundamentals, and practical creative projects.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-7 pt-6 border-t border-neutral-800 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-neutral-400">What I Bring to an Internship</p>
+          <ul class="space-y-2 text-sm text-neutral-200">
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              <span>Reliable turnaround on social posts &amp; banners</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span>Open-minded attitude &amp; eagerness to be mentored</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+              <span>Clean file organization &amp; web layout awareness</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT & QUICK CUSTOMIZE SECTION -->
+  <section id="contact" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-neutral-200/90">
+    <div class="bg-white rounded-3xl p-7 sm:p-10 lg:p-12 border border-neutral-200 shadow-sm">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-rose-600 block">Let's Connect</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-studio-ink tracking-tight">
+            Looking for a dedicated Graphic Design Intern?
+          </h2>
+          <p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+            I’m available for part-time or full-time internship opportunities in Kathmandu or remote. Feel free to reach out or inspect my full design folder.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-2">
+            <button onclick="copyContactInfo()" class="px-5 py-3 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800 transition-all flex items-center gap-2 shadow-sm">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Copy Contact Info</span>
+            </button>
+
+            <button onclick="openCustomizeModal()" class="px-5 py-3 rounded-xl bg-neutral-100 text-studio-ink text-sm font-semibold hover:bg-neutral-200 transition-all flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+              </svg>
+              <span>Edit My Contact Details</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Contact Details Card -->
+        <div class="lg:col-span-6 bg-[#F8F8F6] rounded-2xl p-6 border border-neutral-200/90 space-y-4">
+          <div class="flex items-center justify-between border-b border-neutral-200 pb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-neutral-500">Direct Contact Card</span>
+            <span class="text-xs font-semibold text-teal-700">Kathmandu, Nepal</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Phone Number</span>
+              <span id="display-phone" class="font-semibold text-studio-ink mt-0.5 block">+977 98XXXXXXXX</span>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Email Address</span>
+              <span id="display-email" class="font-semibold text-studio-ink mt-0.5 block break-all">bishwas.rana@email.com</span>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">Portfolio Folder / Behance</span>
+              <a id="display-portfolio" href="#projects" target="_blank" rel="noopener noreferrer" class="font-semibold text-rose-600 hover:underline mt-0.5 block truncate">
+                behance.net/bishwasrana
+              </a>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-neutral-200/70">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">LinkedIn Profile</span>
+              <a id="display-linkedin" href="#contact" target="_blank" rel="noopener noreferrer" class="font-semibold text-teal-700 hover:underline mt-0.5 block truncate">
+                linkedin.com/in/bishwasrana
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 py-8 px-4 sm:px-6 lg:px-8 text-center text-xs text-neutral-500">
+    <p>© 2026 <strong class="text-studio-ink">Bishwas Rana</strong> • Graphic Design Intern Portfolio • Mid Valley International College, Kathmandu</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: PROJECT CASE STUDY PREVIEW                       -->
+  <!-- ========================================================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-neutral-200 p-6 sm:p-8 relative">
+      <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-studio-ink hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-body" class="space-y-6">
+        <!-- Populated dynamically when a project card is clicked -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ADD NEW PROJECT                                  -->
+  <!-- ========================================================= -->
+  <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-neutral-200 p-6 sm:p-8 relative">
+      <button onclick="closeAddProjectModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-studio-ink hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display font-bold text-2xl text-studio-ink mb-1">Add New Design Project</h3>
+      <p class="text-xs text-neutral-500 mb-5">Add a practice poster, logo, or Drive link directly to your portfolio gallery.</p>
+
+      <form id="add-project-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Project Title</label>
+          <input type="text" id="new-proj-title" required placeholder="e.g., College Fest Instagram Banner" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Category</label>
+            <select id="new-proj-category" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm bg-white focus:outline-none focus:border-studio-ink">
+              <option value="Event Branding">Event Branding</option>
+              <option value="Web & UI">Web &amp; UI</option>
+              <option value="Print & Layout">Print &amp; Layout</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Date / Month</label>
+            <input type="text" id="new-proj-date" required placeholder="e.g., April 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Tools Used (comma separated)</label>
+          <input type="text" id="new-proj-tools" required placeholder="e.g., Canva, Figma, Photoshop" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Short Description &amp; Concept</label>
+          <textarea id="new-proj-desc" rows="3" required placeholder="Describe what you designed and what visual choices you made..." class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">External Drive / Behance Link (Optional)</label>
+          <input type="url" id="new-proj-link" placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeAddProjectModal()" class="px-4 py-2.5 rounded-xl bg-neutral-100 text-neutral-700 text-sm font-semibold hover:bg-neutral-200">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800">Add to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: CUSTOMIZE MY CONTACT INFO                        -->
+  <!-- ========================================================= -->
+  <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-neutral-200 p-6 sm:p-8 relative">
+      <button onclick="closeCustomizeModal()" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-neutral-100 hover:bg-studio-ink hover:text-white flex items-center justify-center transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <h3 class="font-display font-bold text-2xl text-studio-ink mb-1">Customize Your Info</h3>
+      <p class="text-xs text-neutral-500 mb-5">Update your phone, email, and portfolio links right on the page.</p>
+
+      <form id="customize-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Phone Number</label>
+          <input type="text" id="input-phone" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Email Address</label>
+          <input type="email" id="input-email" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">Behance / Google Drive Link</label>
+          <input type="text" id="input-portfolio" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-neutral-600 mb-1">LinkedIn URL</label>
+          <input type="text" id="input-linkedin" class="w-full px-3.5 py-2.5 rounded-xl border border-neutral-300 text-sm focus:outline-none focus:border-studio-ink" />
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2.5">
+          <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2.5 rounded-xl bg-neutral-100 text-neutral-700 text-sm font-semibold hover:bg-neutral-200">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-studio-ink text-white text-sm font-semibold hover:bg-neutral-800">Save Details</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+  <!-- ========================================================= -->
+  <script>
+    // Initial Portfolio Projects Data with Bespoke Inline SVG/CSS Art Mockups
+    let projects = [
+      {
+        id: 'proj-1',
+        title: 'Entrepreneurship Masterclass Poster',
+        category: 'Event Branding',
+        date: 'March 2026',
+        summary: 'High-impact digital promotional poster for a university workshop ("From Idea to Startup"), highlighting visual hierarchy and regional motifs.',
+        concept: 'Designed to grab student attention across campus notice boards and Instagram stories. Uses bold typographic hierarchy, a high-contrast dark-and-amber palette, custom rocket/idea iconography, and subtle Himalayan geometric framing to celebrate local student entrepreneurship.',
+        tools: ['Adobe Illustrator', 'Canva', 'Typography'],
+        palette: ['#141414', '#F59E0B', '#E11D48', '#FEF3C7'],
+        link: '',
+        renderPreview: () => `
+          <div class="w-full h-56 bg-[#141414] p-4 flex items-center justify-center relative overflow-hidden">
+            <!-- Subtle Background Grid -->
+            <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#F59E0B 1px, transparent 1px); background-size: 14px 14px;"></div>
+            <!-- Poster Mockup Frame -->
+            <div class="w-40 h-48 bg-gradient-to-br from-neutral-900 via-[#1d1b18] to-neutral-950 border-2 border-amber-400/80 rounded-xl p-3 flex flex-col justify-between shadow-2xl relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="px-1.5 py-0.5 rounded bg-amber-400 text-neutral-950 font-extrabold text-[8px] uppercase tracking-wider">MVIC Workshop</span>
+                <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 20 20"><path d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z"/></svg>
+              </div>
+              <div>
+                <p class="text-[8px] uppercase tracking-widest text-amber-300 font-semibold">From Idea to Startup</p>
+                <h4 class="font-display font-bold text-white text-sm leading-tight mt-0.5">ENTREPRENEURSHIP MASTERCLASS</h4>
+              </div>
+              <!-- Himalayan Mountain Motif SVG -->
+              <svg viewBox="0 0 120 26" class="w-full h-5 text-amber-400/40" fill="currentColor">
+                <polygon points="0,26 25,6 50,26" />
+                <polygon points="35,26 65,2 95,26" class="text-rose-500/50" />
+                <polygon points="75,26 100,9 120,26" />
+              </svg>
+              <div class="flex items-center justify-between border-t border-white/15 pt-1.5 text-[7px] text-neutral-300">
+                <span>KATHMANDU</span>
+                <span class="text-amber-400 font-bold">REGISTER NOW →</span>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'proj-2',
+        title: 'Momo & Dumpling E-Commerce UI',
+        category: 'Web & UI',
+        date: 'December 2025',
+        summary: 'Online food ordering storefront UI concept focusing on clean navigation, appetizing product presentation, and responsive grid alignment.',
+        concept: 'Created a warm, inviting digital storefront for a local momo brand. Prioritized scannable menu cards, clear price tags, steam-inspired warm crimson and cream color psychology, and an intuitive quick-add cart layout.',
+        tools: ['Figma', 'HTML5 & CSS3', 'UI Grid Design'],
+        palette: ['#DC2626', '#FFFBEB', '#1C1917', '#F97316'],
+        link: '',
+        renderPreview: () => `
+          <div class="w-full h-56 bg-amber-50 p-4 flex items-center justify-center relative overflow-hidden">
+            <!-- Browser Window Mockup -->
+            <div class="w-full max-w-[260px] bg-white rounded-xl border border-amber-200/90 shadow-lg overflow-hidden">
+              <!-- Top Browser Bar -->
+              <div class="bg-stone-900 px-3 py-1.5 flex items-center justify-between">
+                <div class="flex items-center gap-1">
+                  <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                  <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                </div>
+                <span class="text-[8px] font-mono text-stone-300">momo-studio.np</span>
+              </div>
+              <!-- Storefront Hero & Cards -->
+              <div class="p-3 space-y-2.5">
+                <div class="bg-gradient-to-r from-red-600 to-orange-500 rounded-lg p-2.5 text-white flex items-center justify-between">
+                  <div>
+                    <span class="text-[7px] uppercase tracking-wider bg-white/20 px-1.5 py-0.5 rounded">Hot &amp; Steamed</span>
+                    <p class="font-display font-bold text-xs mt-1">Himalayan Jhol Momo</p>
+                  </div>
+                  <!-- Vector Dumpling Icon -->
+                  <svg class="w-9 h-9 text-amber-100" viewBox="0 0 40 40" fill="currentColor">
+                    <path d="M8 26c0-7.5 5.4-13 12-13s12 5.5 12 13c0 2.5-2.5 4-12 4S8 28.5 8 26z"/>
+                    <path d="M13 15c1.5 2 3 2 4.5 0M18 14c1.5 2 3 2 4.5 0M23 15c1.5 2 3 2 4.5 0" stroke="#DC2626" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="p-2 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <div class="w-full h-2 bg-amber-400/60 rounded mb-1.5"></div>
+                    <p class="text-[8px] font-bold text-stone-800">Steam Buff Momo</p>
+                    <p class="text-[8px] text-red-600 font-semibold">Rs. 180</p>
+                  </div>
+                  <div class="p-2 rounded-lg bg-stone-50 border border-stone-200/80">
+                    <div class="w-full h-2 bg-red-400/60 rounded mb-1.5"></div>
+                    <p class="text-[8px] font-bold text-stone-800">C-Momo Platter</p>
+                    <p class="text-[8px] text-red-600 font-semibold">Rs. 240</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'proj-3',
+        title: 'Academic ID Card System',
+        category: 'Print & Layout',
+        date: 'November 2025',
+        summary: 'Structured student identification card layout and visual styling balancing typography, institutional branding, and print-ready clarity.',
+        concept: 'Redesigned a student ID card template with strict alignment, clear hierarchy for student credentials, institutional navy-and-teal branding accents, and clean barcode/QR spacing for effortless print production.',
+        tools: ['HTML & CSS Layout', 'Adobe Photoshop', 'Print Grid'],
+        palette: ['#0F172A', '#0D9488', '#F8FAFC', '#38BDF8'],
+        link: '',
+        renderPreview: () => `
+          <div class="w-full h-56 bg-slate-100 p-4 flex items-center justify-center relative overflow-hidden">
+            <!-- Student ID Card Mockup -->
+            <div class="w-36 h-48 bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden flex flex-col justify-between">
+              <div class="bg-slate-900 text-white px-2.5 py-2 text-center relative">
+                <div class="w-6 h-1 bg-teal-400 rounded-full mx-auto mb-1"></div>
+                <p class="text-[7px] font-bold uppercase tracking-wider text-teal-300">Mid Valley College</p>
+                <p class="text-[6px] text-slate-400">STUDENT IDENTITY CARD</p>
+              </div>
+              <div class="px-3 py-1.5 flex flex-col items-center text-center">
+                <div class="w-11 h-11 rounded-full bg-teal-50 border-2 border-teal-500 flex items-center justify-center text-teal-700 font-display font-bold text-xs mb-1.5">
+                  BR
+                </div>
+                <p class="font-display font-bold text-[10px] text-slate-900 leading-tight">BISHWAS RANA</p>
+                <p class="text-[7px] font-semibold text-teal-700">Undergraduate • Design</p>
+                <div class="w-full border-t border-slate-100 my-1.5"></div>
+                <div class="w-full flex justify-between text-[6.5px] text-slate-500">
+                  <span>ID: MVIC-2026</span>
+                  <span>Kathmandu</span>
+                </div>
+              </div>
+              <!-- Simulated Barcode Strip -->
+              <div class="bg-slate-50 px-3 py-1.5 border-t border-slate-200 flex items-center justify-center gap-0.5">
+                <span class="w-0.5 h-3 bg-slate-800"></span>
+                <span class="w-1 h-3 bg-slate-800"></span>
+                <span class="w-0.5 h-3 bg-slate-400"></span>
+                <span class="w-1 h-3 bg-slate-800"></span>
+                <span class="w-0.5 h-3 bg-slate-800"></span>
+                <span class="w-1.5 h-3 bg-slate-800"></span>
+                <span class="w-0.5 h-3 bg-slate-500"></span>
+                <span class="w-1 h-3 bg-slate-800"></span>
+                <span class="w-0.5 h-3 bg-slate-800"></span>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    let activeFilter = 'All';
+
+    // Render Project Cards
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = activeFilter === 'All'
+        ? projects
+        : projects.filter(p => p.category === activeFilter);
+
+      grid.innerHTML = filtered.map(proj => `
+        <article onclick="openProjectModal('${proj.id}')" class="group cursor-pointer bg-white rounded-3xl border border-neutral-200/90 overflow-hidden card-lift flex flex-col justify-between">
+          <div>
+            <!-- Custom Visual Preview Header -->
+            <div class="relative border-b border-neutral-100">
+              ${proj.renderPreview()}
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/95 backdrop-blur text-studio-ink text-[11px] font-bold shadow-sm">
+                ${proj.category}
+              </span>
+            </div>
+
+            <!-- Card Copy -->
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs text-neutral-400 font-medium mb-1.5">
+                <span>${proj.date}</span>
+                <span class="text-studio-ink font-semibold group-hover:text-rose-600 transition-colors">Inspect Case Study →</span>
+              </div>
+              <h3 class="font-display font-bold text-xl text-studio-ink group-hover:text-rose-600 transition-colors">
+                ${proj.title}
+              </h3>
+              <p class="text-sm text-neutral-600 mt-2 line-clamp-3 leading-relaxed">
+                ${proj.summary}
+              </p>
+            </div>
+          </div>
+
+          <!-- Tools Footer -->
+          <div class="px-6 pb-6 pt-1 flex flex-wrap gap-1.5">
+            ${proj.tools.map(t => `<span class="px-2.5 py-1 rounded-lg bg-neutral-100 text-neutral-700 text-[11px] font-semibold">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // Category Filter Tabs Click Handling
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-studio-ink', 'text-white');
+          b.classList.add('bg-white', 'text-neutral-700', 'border', 'border-neutral-200');
+        });
+        btn.classList.remove('bg-white', 'text-neutral-700', 'border', 'border-neutral-200');
+        btn.classList.add('bg-studio-ink', 'text-white');
+        renderProjects();
+      });
+    });
+
+    // Open Project Case Study Modal
+    function openProjectModal(projectId) {
+      const proj = projects.find(p => p.id === projectId);
+      if (!proj) return;
+
+      const modal = document.getElementById('project-modal');
+      const body = document.getElementById('modal-body');
+
+      body.innerHTML = `
+        <div class="rounded-2xl overflow-hidden border border-neutral-200">
+          ${proj.renderPreview()}
+        </div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-lg bg-studio-ink text-white text-xs font-bold">${proj.category}</span>
+            <span class="text-xs font-semibold text-neutral-500">${proj.date}</span>
+          </div>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl text-studio-ink">${proj.title}</h3>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400">Design Concept &amp; Execution</h4>
+          <p class="text-sm sm:text-base text-neutral-700 leading-relaxed">${proj.concept}</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-neutral-200">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">Tools &amp; Techniques</h4>
+            <div class="flex flex-wrap gap-1.5">
+              ${proj.tools.map(t => `<span class="px-3 py-1 rounded-xl bg-neutral-100 text-studio-ink text-xs font-semibold">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">Color Palette Swatches</h4>
+            <div class="flex items-center gap-2">
+              ${proj.palette.map(hex => `
+                <div class="flex flex-col items-center">
+                  <span class="w-8 h-8 rounded-xl border border-neutral-300 shadow-sm" style="background-color: ${hex};"></span>
+                  <span class="text-[10px] font-mono text-neutral-500 mt-1">${hex}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${proj.link ? `
+          <div class="pt-2">
+            <a href="${proj.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700 transition-colors">
+              <span>View Full File / Drive Link</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            </a>
+          </div>
+        ` : ''}
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Add New Project Modal Controls
+    function openAddProjectModal() {
+      const modal = document.getElementById('add-project-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddProjectModal() {
+      const modal = document.getElementById('add-project-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('add-project-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-proj-title').value.trim();
+      const category = document.getElementById('new-proj-category').value;
+      const date = document.getElementById('new-proj-date').value.trim();
+      const tools = document.getElementById('new-proj-tools').value.split(',').map(s => s.trim()).filter(Boolean);
+      const desc = document.getElementById('new-proj-desc').value.trim();
+      const link = document.getElementById('new-proj-link').value.trim();
+
+      const newProject = {
+        id: 'proj-' + Date.now(),
+        title,
+        category,
+        date,
+        summary: desc,
+        concept: desc,
+        tools: tools.length ? tools : ['Graphic Design'],
+        palette: ['#141414', '#E11D48', '#0D9488', '#F8F8F6'],
+        link,
+        renderPreview: () => `
+          <div class="w-full h-56 bg-studio-ink p-5 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px); background-size: 20px 20px;"></div>
+            <div class="bg-white rounded-2xl p-4 w-56 shadow-xl relative z-10 border-l-4 border-rose-600">
+              <span class="text-[9px] font-bold uppercase tracking-widest text-rose-600">${category}</span>
+              <h4 class="font-display font-bold text-base text-studio-ink leading-snug mt-1">${title}</h4>
+              <p class="text-[10px] text-neutral-500 mt-2">Designed by Bishwas Rana • ${date}</p>
+            </div>
+          </div>
+        `
+      };
+
+      projects.unshift(newProject);
+      renderProjects();
+      closeAddProjectModal();
+      this.reset();
+      showToast('New project added to your portfolio!');
+    });
+
+    // Customize Contact Info Modal Controls
+    function openCustomizeModal() {
+      document.getElementById('input-phone').value = document.getElementById('display-phone').textContent.trim();
+      document.getElementById('input-email').value = document.getElementById('display-email').textContent.trim();
+      document.getElementById('input-portfolio').value = document.getElementById('display-portfolio').textContent.trim();
+      document.getElementById('input-linkedin').value = document.getElementById('display-linkedin').textContent.trim();
+
+      const modal = document.getElementById('customize-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customize-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('customize-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const phone = document.getElementById('input-phone').value.trim();
+      const email = document.getElementById('input-email').value.trim();
+      const portfolio = document.getElementById('input-portfolio').value.trim();
+      const linkedin = document.getElementById('input-linkedin').value.trim();
+
+      if (phone) document.getElementById('display-phone').textContent = phone;
+      if (email) document.getElementById('display-email').textContent = email;
+      if (portfolio) {
+        const el = document.getElementById('display-portfolio');
+        el.textContent = portfolio;
+        el.href = portfolio.startsWith('http') ? portfolio : 'https://' + portfolio;
+      }
+      if (linkedin) {
+        const el = document.getElementById('display-linkedin');
+        el.textContent = linkedin;
+        el.href = linkedin.startsWith('http') ? linkedin : 'https://' + linkedin;
+      }
+
+      closeCustomizeModal();
+      showToast('Contact information updated!');
+    });
+
+    // Copy Contact Info using fallback-safe execCommand
+    function copyContactInfo() {
+      const phone = document.getElementById('display-phone').textContent.trim();
+      const email = document.getElementById('display-email').textContent.trim();
+      const portfolio = document.getElementById('display-portfolio').textContent.trim();
+      const textToCopy = `Bishwas Rana — Graphic Design Intern\nMid Valley International College, Kathmandu\nPhone: ${phone}\nEmail: ${email}\nPortfolio: ${portfolio}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Contact details copied to clipboard!');
+      } catch (err) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Toast Notification Helper
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // Close modals when clicking outside content box
+    ['project-modal', 'add-project-modal', 'customize-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function(e) {
+        if (e.target === this) {
+          this.classList.add('hidden');
+          this.classList.remove('flex');
+        }
+      });
+    });
+
+    // Initial render
+    renderProjects();
+  </script>
+</body>
+</html>
